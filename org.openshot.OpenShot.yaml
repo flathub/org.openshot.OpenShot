@@ -129,8 +129,13 @@ modules:
       - /share/doc
     sources:
       - type: archive
-        url: https://github.com/OpenShot/libopenshot-audio/archive/v1.0.2.tar.gz
-        sha256: 4ea883b1b0a7d62a2c39e65138997c947996ecd3040a7b439b83f2dbd353d28a
+        url: https://github.com/OpenShot/libopenshot-audio/archive/v1.2.0.tar.gz
+        sha256: 5dfc0200cfb4d66d9b1bb76211e9be30df5dbe991b8837e5e9a5320dffb4affd
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/OpenShot/libopenshot-audio/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: '"https://github.com/OpenShot/libopenshot-audio/archive/v" + $version + ".tar.gz"'
 
   - name: babl
     buildsystem: meson
@@ -193,8 +198,13 @@ modules:
       - /share/doc
     sources:
       - type: archive
-        url: https://github.com/OpenShot/libopenshot/archive/v1.1.1.tar.gz
-        sha256: c5d650629b4104ec4368a2e3c183482e07de3e342d78d1e26f1cb297f9973439
+        url: https://github.com/OpenShot/libopenshot/archive/v1.3.0.tar.gz
+        sha256: eb9c31aace4158c4d6bf413e11d247494e483954113d263a6fba64bc4183ae62
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/OpenShot/libopenshot/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: '"https://github.com/OpenShot/libopenshot/archive/v" + $version + ".tar.gz"'
 
   - name: openshot-qt
     buildsystem: simple
@@ -218,7 +228,12 @@ modules:
             --filesystem=/var/lib/flatpak org.blender.Blender -b ${INPUT_FILE} -P
             "$4"
       - type: archive
-        url: https://github.com/OpenShot/openshot-qt/archive/v4.1.1.tar.gz
-        sha256: d444b2ad74c19f1c2f1360c705d06cc984dae4f658f6c81e7a4373a5fb2db542
+        url: https://github.com/OpenShot/openshot-qt/archive/v4.3.0.tar.gz
+        sha256: 34287db057341f8ff00a655b2c8c85a753eb290f35fb43a59f969661e06385be
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/OpenShot/openshot-qt/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: '"https://github.com/OpenShot/openshot-qt/archive/v" + $version + ".tar.gz"'
       - type: patch
         path: patches/openshot-appdata.patch
